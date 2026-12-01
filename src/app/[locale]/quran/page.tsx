@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { QuranIframe } from "@/components/quran/quran-iframe";
 
@@ -9,5 +10,10 @@ export default async function QuranPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <QuranIframe view="quran" />;
+  // Suspense مطلوبة لقراءة useSearchParams داخل QuranIframe في App Router
+  return (
+    <Suspense>
+      <QuranIframe view="quran" />
+    </Suspense>
+  );
 }
