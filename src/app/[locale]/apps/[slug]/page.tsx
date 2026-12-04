@@ -4,8 +4,12 @@ import { AppsDetailClient } from "@/components/sections/apps-detail-client";
 import { findAppForMetadata } from "./apps-metadata";
 import { getLocalizedField } from "@/lib/platform-detect";
 
-// اجعل هذه الصفحة ديناميكية (لا تُعرض مسبقًا كـ SSG)
-export const dynamic = "force-dynamic";
+// استبدلنا force-dynamic بـ force-static + revalidate: كانت الصفحة تُعيد
+// SSR كاملاً عند كل طلب (حد المعالج في الخطة المجانية 10ms، ووسيط الطلبات
+// 14.8ms). الآن تُعرض مرة وتُخزَّن في كاش R2، وتُعاد في الخلفية كل ساعة
+// فتلتقط البيانات الوصفية بعد تسخين كاش apps-metadata.
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export default async function AppDetailPage({
   params,

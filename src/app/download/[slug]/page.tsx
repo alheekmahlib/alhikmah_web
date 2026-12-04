@@ -1,6 +1,9 @@
 import DownloadRedirectClient from "./download-redirect-client";
 
-export const dynamic = "force-dynamic";
+// استبدلنا force-dynamic بـ force-static: الصفحة مجرد غلاف يعرض مكوّناً
+// client-side (الكشف عن المنصة وجلب /api/apps يحدثان في المتصفح)، فلا
+// معنى لإعادة SSR عند كل طلب. تُخزَّن في كاش R2 وتُقدَّم فوراً.
+export const dynamic = "force-static";
 
 /**
  * صفحة تحويل التحميل.
